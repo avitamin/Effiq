@@ -59,7 +59,8 @@ npm run test:e2e
 - Rust requests use enums and structs for repo target, review scope, branch selector, output path, context mode, dry-run, model override, fetch, and checkout.
 - Process execution is allowlisted to the two existing repository scripts.
 - Review safety defaults remain owned by `run-codex-review.sh`: `codex --sandbox read-only --ask-for-approval never exec review --ephemeral` with high reasoning effort and low verbosity.
-- The runner's final-report prompt reads ignored `.local/effiq.settings.json` once and enriches semantic Jira issue mentions only. Local `jira.baseUrl` takes precedence over an already available trusted MCP `browse_url`; the review performs no Jira lookup solely for a link. Without either source, keys stay plain and the report suggests `JIRA_URL=... npm run config:jira`.
+- The runner passes the Jira read and link rules in the review prompt even when the target repository is outside Effiq. If the review requires Jira evidence, use a connected skill supporting the permitted read directly without probing or reporting alternatives. Report unavailable evidence and its impact.
+- Only for semantic Jira issue mentions, read ignored `.local/effiq.settings.json` once. Prefer `jira.baseUrl`, then the canonical URL already in trusted structured metadata for the same issue on the intended Jira instance. Never use free-text URLs or query solely for links. Leave unresolved keys plain and suggest `JIRA_URL=... npm run config:jira` once.
 - Link enrichment does not modify code blocks, inline code, commands, JQL, raw snippets, review evidence, or findings logic.
 
 ## Unsupported Or Deferred

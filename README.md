@@ -18,6 +18,12 @@ The project goal is to improve day-to-day productivity by giving an AI agent eno
 - There is no CI workflow yet.
 - Product direction beyond the review runner is still based on current user-provided intent.
 
+## Independent Paseo sessions
+
+Use [`$effiq-dispatch`](docs/paseo-dispatch.md) to group related tasks by outcome and confirm the proposed scope on a launch card.
+After confirmation Effiq starts a visible, independent Paseo session. Ask for
+status or send a follow-up from any Effiq chat connected to the same host.
+
 ## Review Runner App
 
 The desktop app is the operational surface for the existing review scripts:
@@ -72,6 +78,10 @@ npm run tauri build -- --debug
 
 The app delegates review and branch operations to the existing scripts through typed Rust commands. It does not expose generic shell execution to the frontend.
 
+## Jira Access
+
+Use a connected skill that supports the requested Jira operation within the workflow's permissions. When one is available, use it directly without checking or reporting alternatives. See [ADR-007](docs/adr/007-jira-tool-selection.md) and the [AG Jira workflow](docs/ag-workflow-guide.md) for read-only boundaries, confirmation of exact changes and result verification.
+
 ## Jira Links In Reports
 
 Configure the local Jira base URL without adding a real deployment URL to Git:
@@ -82,17 +92,19 @@ JIRA_URL=https://jira.example.com npm run config:jira
 
 The command validates an HTTP(S) URL without credentials, query, or fragment; preserves an optional Jira context path; removes trailing slashes; merge-updates only `jira.baseUrl`; and atomically writes ignored `.local/effiq.settings.json` with mode `0600`. The tracked `effiq.settings.example.json` documents the shape.
 
-User-visible Effiq skill and code-review reports read this local setting once and use it for Jira links. Local `jira.baseUrl` takes precedence over a trusted MCP `browse_url` already available in collected evidence. A workflow does not make a new Jira lookup only to enrich links. If neither source is available, issue keys remain plain and the report suggests the setup command; missing links never block the useful Jira result.
+Effiq reads the local setting once when a user-facing report contains semantic Jira issue mentions. Local `jira.baseUrl` takes precedence. Without it, use only the canonical URL already supplied in trusted structured metadata for the same issue on the intended Jira instance. Ignore URLs in descriptions, comments, attachments and other free text. Never query Jira solely for links. Keep unresolved keys plain and suggest the setup command once. Reports without issue mentions skip both the settings read and the hint.
 
 Link enrichment applies only to semantic issue mentions in final Markdown prose, lists, and tables. It does not rewrite fenced code, inline code, commands, JQL, raw snippets, collector envelopes, analyst handoffs, or ranking inputs.
 
 ## Documentation
 
+- The [architecture decision log](docs/adr/README.md) records accepted decisions and their trade-offs.
 - `AGENTS.md` contains compact guidance for future Codex/OpenCode sessions.
 - `docs/tauri-review-runner.md` documents the local Tauri review runner app.
 - `docs/codex-subagents.md` documents the daily-focus subagent roles, orchestration, failure handling, validation, and security boundaries.
+- `docs/ag-workflow-guide.md` defines the repository-specific read workflow, write gates, and evidence boundaries for AG Jira work.
 - `docs/repo-documentation-guide.md` defines how project documentation should be maintained.
-- `.agents/skills/` contains repo-local skills for read-only daily planning, blocker detection, review triage, weekly reset, and Codex code review workflows.
+- `.agents/skills/` contains repo-local skills for daily planning, blocker detection, review triage, weekly reset, Paseo dispatch and Codex code review.
 
 ## Codex Code Review
 
@@ -115,4 +127,4 @@ By default the Codex process only receives the selected cwd repository. Use `--w
 
 Use executable project files as the source of truth for commands and architecture: `package.json`, `scripts/`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`.
 
-For an on-demand personal focus plan, use the [Daily Focus launch command](docs/codex-subagents.md#run-the-workflow) and invoke `$effiq-daily-focus`.
+For an on-demand personal focus plan, start a session with the [Daily Focus launch command](docs/codex-subagents.md#project-permission-profiles) and invoke `$effiq-daily-focus`. For development, select `effiq-dev` with `codex -c 'default_permissions="effiq-dev"'`. The skill uses the project-scoped roles under `.codex/agents/`.

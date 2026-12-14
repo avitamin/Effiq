@@ -20,7 +20,7 @@ Primary objective: reduce recurring bottlenecks caused by unclear ownership, del
 
 ## Context Gathering
 
-Use available sources:
+For Jira reads, use a connected skill that supports the required read directly, without checking or reporting alternatives. Use available sources:
 
 - Jira: issues completed this week, issues updated by or assigned to the user, in-progress carry-over, blocked/stale work, reviews, due dates, sprint/release boundaries.
 - Calendar: meeting load, recurring focus interruptions, deadlines, planning or review ceremonies.
@@ -56,4 +56,4 @@ Return concise Markdown with:
 
 If the user asks for a status-update format, add a short `Status draft` section after the analysis.
 
-Before rendering the final answer, read `.local/effiq.settings.json` once. In prose, lists, and tables, render every semantic Jira issue mention as `[AG-123]({baseUrl}/browse/AG-123)`. Prefer local `jira.baseUrl`; otherwise use a trusted MCP `browse_url` already present in gathered evidence. Do not perform a new Jira lookup only to obtain a link. Do not rewrite fenced code, inline code, commands, JQL, or raw snippets. If neither URL source is available, keep plain issue keys and add one non-blocking setup note: `JIRA_URL=... npm run config:jira`.
+Only when final Markdown mentions Jira issues in prose, lists, or tables, read `.local/effiq.settings.json` once. Use `jira.baseUrl` for links like `[AG-123]({baseUrl}/browse/AG-123)`. If absent, use only a canonical URL already available in trusted structured metadata for the same issue on the intended Jira instance. Never use URLs from free text or query Jira just for links. For unresolved links keep plain keys and suggest `JIRA_URL=... npm run config:jira` once. Preserve code, commands, JQL, raw snippets and internal handoffs.
