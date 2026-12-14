@@ -9,10 +9,13 @@
 
 ## Document Ownership
 
+- Record each accepted architecture decision as a numbered Markdown Y-Statement in [the decision log](adr/README.md) and update its index when the decision is made.
+- `docs/paseo-dispatch.md` owns independent session decisions, examples, limitations and acceptance scenarios. Keep operational instructions in the project skill.
 - `README.md` owns the project overview, goals, current status, and quick-start expectations.
 - `AGENTS.md` owns compact instructions for future OpenCode sessions.
 - `docs/tauri-review-runner.md` owns durable usage, validation, and security notes for the local Tauri review runner app.
 - `docs/codex-subagents.md` owns durable usage, role routing, failure handling, validation, and security notes for the Codex daily-focus swarm.
+- `docs/ag-workflow-guide.md` owns Jira skill selection by capability and permission, repository-specific source priority, read flow, write gates, and evidence boundaries for AG Jira work.
 - `docs/repo-documentation-guide.md` owns documentation rules, source priority, verification expectations, and indexing policy.
 
 ## Verification Matrix
@@ -22,6 +25,7 @@
 - Tauri app commands: verify from `package.json`, `scripts/`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`.
 - Architecture and entrypoints: verify from source files and executable config before documenting.
 - Agent workflow constraints: verify from `AGENTS.md`, `.agents/skills/`, `.codex/config.example.toml`, `.codex/agents/`, and runtime child metadata. Config parsing alone is not runtime routing proof.
+- AG Jira workflow: verify current planning fields from live Jira, implementation and delivery evidence from the relevant source repositories, and write safety from `docs/ag-workflow-guide.md` plus the relevant connected skills. Check selection rules separately from technical connection settings.
 
 ## Indexing Policy
 

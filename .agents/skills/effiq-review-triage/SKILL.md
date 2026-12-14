@@ -14,7 +14,8 @@ Primary objective: prevent the user from becoming a review bottleneck. A review 
 ## Guardrails
 
 - Read-only by default. Do not approve, reject, comment, assign, transition, or merge anything.
-- Prefer evidence from Jira development info, linked issues, PR metadata visible through MCP, user-provided links, or repo context.
+- Prefer evidence from Jira development info, linked issues, available PR metadata, user-provided links, or repo context.
+- For Jira reads, use a connected skill with the required read capability directly, without checking or reporting alternatives.
 - If review metadata is missing, ask for the queue or mark the ranking as based on incomplete context.
 - Do not rank solely by age; age matters only with impact, risk, or ownership.
 
@@ -58,4 +59,4 @@ Return concise Markdown with:
 
 If no review queue is visible, say exactly what context is needed: PR links, Jira filter, board, project key, or user/team ownership.
 
-Before rendering the final answer, read `.local/effiq.settings.json` once. In prose, lists, and tables, render every semantic Jira issue mention as `[AG-123]({baseUrl}/browse/AG-123)`. Prefer local `jira.baseUrl`; otherwise use a trusted MCP `browse_url` already present in gathered evidence. Do not perform a new Jira lookup only to obtain a link. Do not rewrite fenced code, inline code, commands, JQL, or raw snippets. If neither URL source is available, keep plain issue keys and add one non-blocking setup note: `JIRA_URL=... npm run config:jira`.
+Only when final Markdown mentions Jira issues in prose, lists, or tables, read `.local/effiq.settings.json` once. Use `jira.baseUrl` for links like `[AG-123]({baseUrl}/browse/AG-123)`. If absent, use only a canonical URL already available in trusted structured metadata for the same issue on the intended Jira instance. Never use URLs from free text or query Jira just for links. For unresolved links keep plain keys and suggest `JIRA_URL=... npm run config:jira` once. Preserve code, commands, JQL, raw snippets and internal handoffs.

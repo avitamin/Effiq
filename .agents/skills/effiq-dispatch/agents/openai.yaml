@@ -1,0 +1,4 @@
+interface:
+  display_name: "Effiq Dispatch"
+  short_description: "Запуск задач и проверка сессий Paseo"
+  default_prompt: "Используй $effiq-dispatch и подготовь карточку запуска выбранной задачи в Paseo."

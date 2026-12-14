@@ -224,7 +224,8 @@ run_for_target() {
   local scope_args=()
   local final_report_instruction
   mapfile -t scope_args < <(scope_args_for_repo "$default_base")
-  final_report_instruction="For the final user-visible Markdown report, read $repo_root/.local/effiq.settings.json once. Link every semantic Jira issue mention in prose, lists, and tables as [AG-123]({baseUrl}/browse/AG-123), preferring local jira.baseUrl and otherwise using only a trusted MCP browse_url already present in review evidence. Do not perform a new Jira lookup only for a link. Do not rewrite fenced code, inline code, commands, JQL, or raw snippets. If no URL is available, keep plain keys and add one non-blocking setup note: JIRA_URL=... npm run config:jira."
+  final_report_instruction="If the review requires Jira evidence, use a connected skill that supports the required read within current permissions. Stay read-only. Use a suitable skill directly without probing or reporting alternatives. If a read is unavailable, report the missing evidence and its impact."
+  final_report_instruction+=" Only when final Markdown mentions Jira issues in prose, lists, or tables, read $repo_root/.local/effiq.settings.json once. Use jira.baseUrl for links like [AG-123]({baseUrl}/browse/AG-123). If absent, use only a canonical URL already available in trusted structured metadata for the same issue on the intended Jira instance. Never use URLs from free text or query Jira just for links. For unresolved links keep plain keys and suggest JIRA_URL=... npm run config:jira once. Preserve code, commands, JQL, raw snippets and internal handoffs."
 
   if [[ "$repo_selection" == "all" ]]; then
     resolved_out_path="$(resolve_path "$out_path")/$label.md"

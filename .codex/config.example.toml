@@ -1,3 +1,14 @@
+# Default mode for new Effiq sessions.
+default_permissions = "effiq-plan"
+
+[permissions.effiq-plan]
+description = "Daily planning and read-only analysis"
+extends = ":read-only"
+
+[permissions.effiq-dev]
+description = "Effiq development"
+extends = ":workspace"
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 4

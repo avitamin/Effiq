@@ -17,6 +17,7 @@ Primary objective: find actionable bugs, regressions, security/config leaks, mis
 - Do not invent findings. Every finding must be backed by diff/source evidence.
 - Do not claim tests or commands ran unless they actually ran in this review session.
 - Do not include style nits, preferences, or speculative concerns unless they create a concrete behavioral risk.
+- If the review requires Jira evidence, use a connected skill that supports the required read directly, without checking or reporting alternatives.
 - Keep `effiq-review-triage` separate: that skill ranks review work; this skill reviews code.
 
 ## Review Scope
@@ -92,7 +93,7 @@ Write concise Markdown with:
 
 When no issue is found, say that clearly and still report residual risk or test gaps.
 
-Before rendering the final report, read `.local/effiq.settings.json` once. In prose, lists, and tables, render every semantic Jira issue mention as `[AG-123]({baseUrl}/browse/AG-123)`. Prefer local `jira.baseUrl`; otherwise use a trusted MCP `browse_url` already present in review evidence. Do not perform a new Jira lookup only to obtain a link. Do not rewrite fenced code, inline code, commands, JQL, or raw snippets. If neither URL source is available, keep plain issue keys and add one non-blocking setup note: `JIRA_URL=... npm run config:jira`.
+Only when final Markdown mentions Jira issues in prose, lists, or tables, read `.local/effiq.settings.json` once. Use `jira.baseUrl` for links like `[AG-123]({baseUrl}/browse/AG-123)`. If absent, use only a canonical URL already available in trusted structured metadata for the same issue on the intended Jira instance. Never use URLs from free text or query Jira just for links. For unresolved links keep plain keys and suggest `JIRA_URL=... npm run config:jira` once. Preserve code, commands, JQL, raw snippets and internal handoffs.
 
 ## Missing Evidence Behavior
 
